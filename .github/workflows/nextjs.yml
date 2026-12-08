@@ -2,7 +2,7 @@ name: Deploy Next.js site to Pages
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "master"]
   workflow_dispatch:
 
 permissions:
@@ -27,15 +27,22 @@ jobs:
           node-version: "22"
 
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v5
-        with:
-          static_site_generator: next
 
       - name: Install dependencies
         run: npm install
 
+      - name: Typecheck and Lint
+        run: |
+          npx tsc --noEmit
+          npm run lint
+
       - name: Build with Next.js
-        run: npx next build --no-lint
+        run: npm run build
+        env:
+          NODE_ENV: production
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

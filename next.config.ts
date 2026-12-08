@@ -1,22 +1,21 @@
 import type { NextConfig } from 'next';
 
-const isProd = process.env.NODE_ENV === 'production';
-const repoName = '/FoodWise';
+const envBasePath = process.env.NEXT_PUBLIC_BASE_PATH;
+const githubRepo = process.env.GITHUB_REPOSITORY?.split('/')[1];
+const isUserOrOrgPages = githubRepo?.endsWith('.github.io');
+
+const basePath =
+  envBasePath !== undefined
+    ? envBasePath
+    : process.env.GITHUB_ACTIONS === 'true' && githubRepo && !isUserOrOrgPages
+      ? `/${githubRepo}`
+      : '';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   output: 'export',
   trailingSlash: true,
-  basePath: isProd ? repoName : '',
-
-  // ESLint build block ko rokne ke liye:
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-
+  ...(basePath ? { basePath, assetPrefix: basePath } : {}),
   images: {
     unoptimized: true,
     remotePatterns: [
@@ -25,11 +24,15 @@ const nextConfig: NextConfig = {
         hostname: 'picsum.photos',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+        pathname: '/**',
+      },
     ],
   },
-
   transpilePackages: ['motion'],
-  webpack: (config, {dev}) => {
+  webpack: (config, { dev }) => {
     // HMR is disabled in AI Studio via DISABLE_HMR env var.
     // Do not modify file watching is disabled to prevent flickering during agent edits.
     if (dev && process.env.DISABLE_HMR === 'true') {
@@ -42,4 +45,3 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
-

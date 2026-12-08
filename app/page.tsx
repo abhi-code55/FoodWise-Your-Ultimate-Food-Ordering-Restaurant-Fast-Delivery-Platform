@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import { 
   Menu, X, Leaf, Utensils, HeartHandshake, Users, 
   Clock, BellRing, CheckCircle, TrendingUp, ShieldCheck, 
@@ -129,9 +130,11 @@ const Hero = () => (
           className="relative"
         >
           <div className="absolute inset-0 bg-emerald-200 rounded-3xl translate-x-4 translate-y-4 -z-10"></div>
-          <img 
-            src="https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=2070&auto=format&fit=crop" 
-            alt="Volunteers organizing food" 
+          <Image
+            src="https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=2070&auto=format&fit=crop"
+            alt="Volunteers organizing food"
+            width={1200}
+            height={800}
             className="rounded-3xl shadow-2xl object-cover w-full h-[500px]"
           />
         </motion.div>
@@ -147,6 +150,7 @@ const PartnerDashboard = () => {
   ]);
   const [newItemName, setNewItemName] = useState("");
   const [newItemQty, setNewItemQty] = useState("");
+  const [detailsSaved, setDetailsSaved] = useState(false);
   
   const handleAdd = (e: React.FormEvent) => {
     e.preventDefault();
@@ -188,9 +192,15 @@ const PartnerDashboard = () => {
                </div>
             </div>
             
-            {/* Embedded User Image */}
+            {/* Dashboard Analytics Visual */}
             <div className="mt-8 rounded-2xl overflow-hidden border border-gray-200 shadow-sm bg-white">
-              <img src="/Gemini_Generated_Image_7evglu7evglu7evg.png" alt="Dashboard Overview UI" className="w-full h-auto object-cover" />
+              <Image
+                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop"
+                alt="Dashboard Overview UI"
+                width={1200}
+                height={800}
+                className="w-full h-auto object-cover"
+              />
             </div>
           </div>
           
@@ -250,7 +260,14 @@ const PartnerDashboard = () => {
                    <Users className="w-5 h-5 text-[#007A55]" />
                    Update Organization Details
                 </h3>
-                <form onSubmit={(e) => { e.preventDefault(); alert("Details updated successfully!"); }} className="space-y-4">
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    setDetailsSaved(true);
+                    setTimeout(() => setDetailsSaved(false), 3000);
+                  }}
+                  className="space-y-4"
+                >
                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
                          <label className="block text-sm font-medium text-gray-700 mb-1">Organization Name</label>
@@ -273,9 +290,16 @@ const PartnerDashboard = () => {
                          <input type="tel" defaultValue="+1 (555) 123-4567" className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-[#007A55] focus:ring-1 focus:ring-[#007A55]" />
                       </div>
                    </div>
-                   <button type="submit" className="mt-4 bg-gray-900 text-white px-6 py-3 rounded-xl font-medium hover:bg-gray-800 transition-colors shadow-sm flex items-center justify-center">
-                      Save Changes
-                   </button>
+                   <div className="flex items-center gap-4 mt-4">
+                     <button type="submit" className="bg-gray-900 text-white px-6 py-3 rounded-xl font-medium hover:bg-gray-800 transition-colors shadow-sm flex items-center justify-center">
+                        Save Changes
+                     </button>
+                     {detailsSaved && (
+                       <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#007A55]">
+                         <CheckCircle className="w-4 h-4" /> Details updated successfully!
+                       </span>
+                     )}
+                   </div>
                 </form>
              </div>
              
@@ -290,7 +314,7 @@ const CorporateDeals = () => (
   <section id="corporate-deals" className="py-24 bg-gray-900 text-white border-b border-gray-800 relative overflow-hidden">
     {/* Subtle Background Image for Corporate Section */}
     <div className="absolute inset-0 opacity-10 pointer-events-none">
-      <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32d7?q=80&w=1932&auto=format&fit=crop" alt="Corporate POS System" className="w-full h-full object-cover" />
+      <Image src="https://images.unsplash.com/photo-1556761175-5973dc0f32d7?q=80&w=1932&auto=format&fit=crop" alt="Corporate POS System" fill className="object-cover" />
     </div>
     <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/80 to-gray-900"></div>
 
@@ -388,7 +412,7 @@ const OrderFood = () => (
         ].map((item, i) => (
           <div key={i} className="bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow flex flex-col">
             <div className={`h-48 bg-gray-200 relative`}>
-               <img src={item.imgUrl} alt={item.name} className="absolute inset-0 w-full h-full object-cover" />
+               <Image src={item.imgUrl} alt={item.name} fill className="object-cover" />
                <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded text-xs font-bold text-gray-900 shadow-sm">-50%</div>
             </div>
             <div className="p-5">
@@ -423,9 +447,11 @@ const DonateFood = () => (
           <p className="text-lg text-gray-600 mb-8 leading-relaxed">
             Whether you are a large restaurant chain or a local community center, our international network allows you to donate surplus food instantly. We handle the logistics so it reaches those in need, anywhere in the world.
           </p>
-          <img 
-            src="https://images.unsplash.com/photo-1593113630400-ea4288922497?q=80&w=2070&auto=format&fit=crop" 
-            alt="Donation Logistics" 
+          <Image
+            src="https://images.unsplash.com/photo-1593113630400-ea4288922497?q=80&w=2070&auto=format&fit=crop"
+            alt="Donation Logistics"
+            width={1200}
+            height={600}
             className="rounded-2xl shadow-lg mt-8 object-cover h-64 w-full"
           />
         </div>
@@ -454,9 +480,11 @@ const LiveTracking = () => (
         <p className="text-lg text-gray-400 max-w-2xl mx-auto">Watch your order or donation move from the kitchen to the destination in real-time on our interactive map.</p>
       </div>
       <div className="relative bg-gray-800 p-2 rounded-3xl border border-gray-700 shadow-2xl">
-        <img 
-          src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2074&auto=format&fit=crop" 
-          alt="Live Delivery Map Tracking" 
+        <Image
+          src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2074&auto=format&fit=crop"
+          alt="Live Delivery Map Tracking"
+          width={1600}
+          height={900}
           className="rounded-2xl w-full h-[500px] object-cover opacity-80"
         />
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -485,7 +513,7 @@ const FoodWasteEducation = () => (
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Why Food Waste Matters</h2>
           <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-            Roughly one-third of the food produced in the world for human consumption every year gets lost or wasted. That's about 1.3 billion tons. Meanwhile, millions go hungry. FoodWise bridges this gap.
+            Roughly one-third of the food produced in the world for human consumption every year gets lost or wasted. That&apos;s about 1.3 billion tons. Meanwhile, millions go hungry. FoodWise bridges this gap.
           </p>
           <div className="space-y-6">
              <div className="flex items-start gap-4">
@@ -505,10 +533,11 @@ const FoodWasteEducation = () => (
           </div>
         </div>
         <div className="relative h-full w-full min-h-[400px]">
-           <img 
-             src="https://images.unsplash.com/photo-1605640840605-14ac1855827b?q=80&w=2070&auto=format&fit=crop" 
-             alt="Food Waste Impact" 
-             className="absolute inset-0 w-full h-full object-cover rounded-3xl shadow-2xl"
+           <Image
+             src="https://images.unsplash.com/photo-1605640840605-14ac1855827b?q=80&w=2070&auto=format&fit=crop"
+             alt="Food Waste Impact"
+             fill
+             className="object-cover rounded-3xl shadow-2xl"
            />
         </div>
       </div>
@@ -609,9 +638,11 @@ const SecurityTrust = () => (
         </div>
         <div className="relative">
            <div className="absolute inset-0 bg-[#007A55] rounded-3xl rotate-3 scale-105 opacity-10"></div>
-           <img 
-             src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=1470&auto=format&fit=crop" 
-             alt="Security and Trust" 
+           <Image
+             src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=1470&auto=format&fit=crop"
+             alt="Security and Trust"
+             width={1200}
+             height={900}
              className="relative rounded-3xl shadow-2xl object-cover h-[500px] w-full"
            />
            <div className="absolute bottom-6 left-6 bg-white p-4 rounded-xl shadow-xl flex items-center gap-4">
@@ -634,9 +665,11 @@ const AboutOrganization = () => (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="grid lg:grid-cols-2 gap-16 items-center">
         <div className="order-2 lg:order-1 relative space-y-6">
-           <img 
-              src="https://images.unsplash.com/photo-1599059813005-11265ba4b4ce?q=80&w=2070&auto=format&fit=crop" 
-              alt="Community Impact" 
+           <Image
+              src="https://images.unsplash.com/photo-1599059813005-11265ba4b4ce?q=80&w=2070&auto=format&fit=crop"
+              alt="Community Impact"
+              width={1200}
+              height={600}
               className="rounded-3xl shadow-xl w-full h-64 object-cover"
            />
            <div className="grid grid-cols-2 gap-4">

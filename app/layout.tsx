@@ -1,22 +1,25 @@
-import type {Metadata} from 'next';
+import type { Metadata } from 'next';
 import './globals.css'; // Global styles
 
 export const metadata: Metadata = {
-  title: 'WasteWise - Food Rescue App',
-  description: 'WasteWise connects restaurants with extra food straight to local shelters instead of ending up in garbage cans.',
+  title: 'FoodWise - Rescue Food. Feed the World.',
+  description:
+    'FoodWise connects surplus food from restaurants and farms to communities and shelters locally and globally.',
   openGraph: {
-    title: 'WasteWise - Food Rescue App',
-    description: 'WasteWise connects restaurants with extra food straight to local shelters instead of ending up in garbage cans.',
+    title: 'FoodWise - Rescue Food. Feed the World.',
+    description:
+      'FoodWise connects surplus food from restaurants and farms to communities and shelters locally and globally.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'WasteWise - Food Rescue App',
-    description: 'WasteWise connects restaurants with extra food straight to local shelters instead of ending up in garbage cans.',
+    title: 'FoodWise - Rescue Food. Feed the World.',
+    description:
+      'FoodWise connects surplus food from restaurants and farms to communities and shelters locally and globally.',
   },
 };
 
-export default function RootLayout({children}: {children: React.ReactNode}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body suppressHydrationWarning>{children}</body>
